@@ -9,12 +9,14 @@
   ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(type => {
     addEventListener(type, () => { portalInteractionStarted = true; }, { passive: true, once: true });
   });
-  const buttonClickSound = new Audio('tapbuttonclick.mp3');
+  const scriptUrl = document.currentScript ? document.currentScript.src : document.baseURI;
+  const buttonClickSound = new Audio(new URL('tapbuttonclick.mp3?v=2', scriptUrl).href);
   buttonClickSound.preload = 'auto';
   document.addEventListener('click', event => {
     if (!event.target.closest('button')) return;
-    buttonClickSound.currentTime = 0;
-    buttonClickSound.play().catch(() => {});
+    const clickSound = buttonClickSound.cloneNode();
+    clickSound.volume = 1;
+    clickSound.play().catch(error => console.warn('Button click sound could not play:', error));
   }, true);
 
   const stages = [...document.querySelectorAll('.stage')];
