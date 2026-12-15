@@ -2,6 +2,13 @@
   'use strict';
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const openingSound = new Audio('opening.mp3');
+  openingSound.preload = 'auto';
+  let portalInteractionStarted = false;
+  let portalOpenSoundPlayed = false;
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(type => {
+    addEventListener(type, () => { portalInteractionStarted = true; }, { passive: true, once: true });
+  });
   const buttonClickSound = new Audio('tapbuttonclick.mp3');
   buttonClickSound.preload = 'auto';
   document.addEventListener('click', event => {
@@ -22,7 +29,18 @@
 
   function renderScrollState() {
     scrollFrame = 0;
-    stages.forEach(stage => stage.style.setProperty('--p', progress(stage)));
+    stages.forEach((stage, index) => {
+      const stageProgress = progress(stage);
+      stage.style.setProperty('--p', stageProgress);
+      if (index !== 0 || reducedMotion) return;
+      if (portalInteractionStarted && stageProgress > 0.025 && !portalOpenSoundPlayed) {
+        openingSound.currentTime = 0;
+        openingSound.play().catch(() => {});
+        portalOpenSoundPlayed = true;
+      } else if (stageProgress <= 0.005) {
+        portalOpenSoundPlayed = false;
+      }
+    });
     if (statement) statement.style.setProperty('--p', progress(statement));
   }
 
