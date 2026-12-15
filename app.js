@@ -3,8 +3,8 @@ const ECO="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBA
 const D={
 name:"Jhon Paulo B. Guevarra",role:"Web Developer OJT Applicant",status:"Seeking Web Developer OJT",
 phone:"09050868984",
-info:[["Location","Tuy, Batangas, Philippines"],["Email","guevarrajhonpaulo2@gmail.com"],["Languages","Filipino, English"],["Contact number","09050868984"],["OJT requirement","450 hours · Web Developer"],["Target company","ProvideTech Brandwave"],["Date of birth","September 18, 2000"],["Age","26"],["Birthplace","Luntal, Tuy, Batangas"],["Civil status","Single"],["Religion","Roman Catholic"],["Sex","Male"]],
-objective:"I’m seeking an OJT opportunity as a web developer at ProvideTech Brandwave where I can contribute my foundation in modern web technologies, learn from experienced professionals, and help create useful digital experiences.",
+info:[["Location","Tuy, Batangas, Philippines"],["Email","guevarrajhonpaulo2@gmail.com"],["Languages","Filipino, English"],["Contact number","09050868984"],["Training requirement","500 hours · Web Developer"],["Target opportunity","Open to OJT or internship programs"],["Date of birth","September 18, 2000"],["Age","26"],["Birthplace","Luntal, Tuy, Batangas"],["Civil status","Single"],["Religion","Roman Catholic"],["Sex","Male"]],
+objective:"I’m looking for a Web Developer OJT or internship where I can put my skills into practice, learn from an experienced team, and contribute to meaningful projects. I’m available to complete the 500 hours required by my program.",
 stats:[[1,"Projects built"],[3,"Certifications"]],
 edu:[["Elementary","Luntal Elementary School","2007 – 2012","Luntal, Tuy, Batangas."],["Junior high school","Bilaran National High School","2013 – 2017","Bilaran, Nasugbu, Batangas."],["Senior high school","Nasugbu East Central School","2017 – 2019","Lumbangan, Nasugbu, Batangas."],["College","Batangas State University – ARASOF Nasugbu","2023 – 2027","Nasugbu, Batangas.","BS Information Technology"]],
 skills:{"Web development · primary":["html","css","js","react","next"],"Backend & databases":["node","php","laravel","mysql","supabase"],"Tools & workflow":["git","figma","python"]},
@@ -17,7 +17,7 @@ refs:[["Benito D. Guevarra","09060868984",""]],
 const P={user:"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8",edu:"M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5",sk:"M13 2 3 14h9l-1 8 10-12h-9l1-8z",aw:"M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.2 13.9 7 22l5-3 5 3-1.2-8.1",pr:"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",ml:"M3 5h18v14H3zM3 7l9 6 9-6",sun:"M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8",moon:"M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z",ph:"M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2",lk:"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"};
 const ic=k=>`<svg class="i" viewBox="0 0 24 24"><path d="${P[k]}"/></svg>`;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const V=[["overview","Overview","user","Web Developer OJT applicant · Batangas, Philippines"],["about","About","user","Development background and career direction"],["education","Education","edu","My learning path, elementary to college"],["skills","Skills","sk","Web development skills and technical foundation"],["certifications","Certifications","aw","Certificates I’ve earned"],["projects","Projects","pr","Selected work"],["contact","Contact","ml","Application details for ProvideTech Brandwave"]];
+const V=[["overview","Home","user","Web Developer OJT applicant · Batangas, Philippines"],["about","About","user","Development background and career direction"],["education","Education","edu","My learning path, elementary to college"],["skills","Skills","sk","Web development skills and technical foundation"],["certifications","Certificates","aw","Certificates I’ve earned"],["projects","Projects","pr","Selected work"],["contact","Contact","ml","Application details for an organization offering an OJT or internship program"]];
 const store=(k,v)=>{try{v===undefined?0:localStorage.setItem(k,v);return localStorage.getItem(k)}catch(e){return null}};
 const card=(t,b,c="")=>`<section class="card ${c}"><h2>${t}</h2>${b}</section>`;
 const svg=s=>"data:image/svg+xml,"+encodeURIComponent(s);
@@ -59,97 +59,62 @@ networking:["Networking",S(`<g stroke="#3b82f6" stroke-width="2.500" fill="none"
 
 const cats=Object.keys(D.skills),tags=["All",...new Set(D.projects.map(p=>p[2]))];
 const applicationSubject=`OJT Application – Web Developer – ${D.name}`;
-const applicationBody=["Good day,","","I am applying for the Web Developer OJT opportunity at ProvideTech Brandwave. Please find my updated résumé and portfolio attached for your review.","","Program: BS Information Technology","OJT position: Web Developer","OJT requirement: 450 hours","","Thank you for your consideration.","","Regards,",D.name,D.info.find(([label])=>label==="Email")[1],D.phone].join("\n");
-const applicationHref=`mailto:providetech14@gmail.com?subject=${encodeURIComponent(applicationSubject)}&amp;body=${encodeURIComponent(applicationBody)}`;
+const applicationBody=["Good day,","","I am applying for the Web Developer OJT opportunity at an organization offering an OJT or internship program. Please find my updated résumé and portfolio attached for your review.","","Program: BS Information Technology","OJT position: Web Developer","Training requirement: 500 hours","","Thank you for your consideration.","","Regards,",D.name,D.info.find(([label])=>label==="Email")[1],D.phone].join("\n");
+const applicationHref=`mailto:?subject=${encodeURIComponent(applicationSubject)}&body=${encodeURIComponent(applicationBody)}`;
 const R={
-overview:`<div class="card hero"><div class="ava"><img id="avi" src="${EI[0]}" alt="Profile photo of ${D.name}"></div><div><div class="tag">${D.status}</div><h2>${D.name}</h2><p class="role">BS Information Technology <span aria-hidden="true">·</span> Web Developer OJT <span aria-hidden="true">·</span> 450 hours</p><div class="acts"><a class="btn p" href="#projects">View projects</a><a class="btn" href="#contact">Contact</a></div></div></div>
+overview:`<div class="card hero"><div class="hero-copy"><p class="hero-kicker"><span class="availability-dot"></span>${D.status} <span>·</span> Web Developer</p><h1 id="heading-overview"><span class="hero-hello">Hello, I’m</span><span class="hero-name">Jhon Paulo<br><em>B. Guevarra.</em></span></h1><p class="role">Web Developer <span aria-hidden="true">/</span> IT Student</p><p class="hero-intro">I’m a BS Information Technology student building useful, thoughtful experiences for the web — and looking for a place to grow through hands-on work.</p><div class="acts"><a class="btn p" href="#projects">View my projects <span aria-hidden="true">↗</span></a></div><div class="hero-social"><a href="mailto:${D.info.find(([label])=>label==="Email")[1]}">Email ↗</a><span>·</span><a href="#contact">OJT details ↗</a><span class="hero-hours">500-hour placement</span></div></div><div class="hero-visual"><div class="portrait-frame"><img id="avi" src="${EI[0]}" alt="Portrait of ${D.name}" fetchpriority="high"><span class="portrait-index">JP — 01</span></div><div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div><div class="hero-coordinate" aria-hidden="true">13° 56′ N<br>120° 49′ E</div></div></div>
 <div class="grid gs mb">${D.stats.map(s=>`<div class="card stat"><b data-n="${s[0]}">0</b><span>${s[1]}</span></div>`).join("")}</div>
-<div class="overview-note"><p>${D.objective}</p><a href="#about">More about me <span aria-hidden="true">↗</span></a></div>`,
-about:`<div class="about-layout"><div class="about-lead"><p class="eyebrow">Applying to ProvideTech Brandwave</p><h2>Building useful experiences for the web.</h2></div><div class="about-copy"><p>I’m Jhon Paulo, a BS Information Technology student at Batangas State University – ARASOF Nasugbu, based in Tuy, Batangas. I’m applying for the Web Developer OJT position.</p><p>My foundation includes HTML, CSS, JavaScript, React, Next.js, backend development, databases, and Git. I’m eager to strengthen these skills through hands-on work, collaborate with a professional team, and contribute to real-world projects.</p><p>I’m currently building EcoLearn, a tutoring platform designed to help learners find verified tutors and book sessions.</p><a class="text-link" href="#education">View education <span aria-hidden="true">↗</span></a></div></div>`,
+<div class="overview-note"><p>${D.objective}</p><a href="#about">More about me <span aria-hidden="true">↗</span></a></div><div class="overview-index"><span>01 / 07</span><span>Scroll to explore <b aria-hidden="true">↓</b></span></div>`,
+about:`<div class="about-layout"><div class="about-lead"><p class="eyebrow">OJT / INTERNSHIP · 500 HOURS</p><h2>Building useful experiences for the web.</h2></div><div class="about-copy"><p>I’m a web developer and IT student looking for an OJT or internship where I can apply my skills, learn from an experienced team, and contribute to meaningful projects.</p><p>My foundation includes HTML, CSS, JavaScript, React, Next.js, backend development, databases, and Git.</p><p>I’m currently building EcoLearn, a tutoring platform designed to help learners find verified tutors and book sessions.</p></div></div>`,
 education:`<div class="tl">${D.edu.map(e=>`<article class="ed"><span class="lv">${e[0]} <span aria-hidden="true">·</span> ${e[2]}</span><h2>${e[1]}</h2>${e[4]?`<p class="program">${e[4]}</p>`:""}<p>${e[3]}</p></article>`).join("")}</div>`,
-skills:`<section class="qa-focus" aria-labelledby="qa-focus-title"><p class="eyebrow">Role fit &amp; learning focus</p><h2 id="qa-focus-title">Web development</h2><p><strong>My strongest fit is the Web Developer opening.</strong> I bring a working foundation in front-end development, full-stack project work, databases, and collaborative tools, with the motivation to keep learning.</p><ul><li>Responsive interfaces with HTML and CSS</li><li>Interactive features with JavaScript and React</li><li>Next.js applications and component-based UI</li><li>Backend development and database integration</li><li>Git-based project workflow and documentation</li><li>Attention to detail, teamwork, and willingness to learn</li></ul><div class="soft-skills"><h3>Other ProvideTech roles</h3><ul><li>Content Creator</li><li>Video &amp; Graphic Editor</li><li>Customer Service Representative</li><li>Sales Representative</li></ul></div></section><h2 class="stack-heading">Technical foundation</h2><div class="chips" id="sc">${["All",...cats].map((c,i)=>`<button class="chip ${i?"":"on"}" data-c="${c}" aria-pressed="${i===0}">${c}</button>`).join("")}</div><div class="logos">${cats.map(c=>D.skills[c].map(k=>`<div class="lg" tabindex="0" role="img" data-c="${c}" data-name="${L[k][0]}" aria-label="${L[k][0]}">${L[k][1]}</div>`).join("")).join("")}</div>`,
+skills:`<section class="qa-focus" aria-labelledby="qa-focus-title"><p class="eyebrow">Role fit &amp; learning focus</p><h2 id="qa-focus-title">Web development</h2><p><strong>My strongest fit is the Web Developer opening.</strong> I bring a working foundation in front-end development, full-stack project work, databases, and collaborative tools, with the motivation to keep learning.</p><ul><li>Responsive interfaces with HTML and CSS</li><li>Interactive features with JavaScript and React</li><li>Next.js applications and component-based UI</li><li>Backend development and database integration</li><li>Git-based project workflow and documentation</li><li>Attention to detail, teamwork, and willingness to learn</li></ul><div class="soft-skills"><h3>Other areas of interest</h3><ul><li>Content Creator</li><li>Video &amp; Graphic Editor</li><li>Customer Service Representative</li><li>Sales Representative</li></ul></div></section><h2 class="stack-heading">Technical foundation</h2><div class="chips" id="sc">${["All",...cats].map((c,i)=>`<button class="chip ${i?"":"on"}" data-c="${c}" aria-pressed="${i===0}">${c}</button>`).join("")}</div><div class="logos">${cats.map(c=>D.skills[c].map(k=>`<div class="lg" tabindex="0" role="img" data-c="${c}" data-name="${L[k][0]}" aria-label="${L[k][0]}">${L[k][1]}</div>`).join("")).join("")}</div>`,
 certifications:`<div class="grid g3">${Array.from({length:D.certs},(_,i)=>`<button class="card cim" data-i="${i}" aria-label="View ${CN[i]||"certificate "+(i+1)}"><img loading="lazy" decoding="async" src="${cp(i)}" alt="${CN[i]||"Certificate template "+(i+1)}"></button>`).join("")}</div>`,
 projects:`<div class="chips" id="pc" style="${tags.length>2?"":"display:none"}">${tags.map((t,i)=>`<button class="chip ${i?"":"on"}" data-t="${t}" aria-pressed="${i===0}">${t}</button>`).join("")}</div><div class="grid g3">${D.projects.map(p=>`<a class="card proj" data-t="${p[2]}" href="${p[4]}" target="_blank" rel="noopener"><div class="th" style="background:linear-gradient(135deg,${p[5]}33,${p[5]}99)">${p[6]?`<img src="${p[6]}" loading="lazy" decoding="async" alt="Screenshot of ${p[0]}">`:`<div class="win"><div class="d"><u></u><u></u><u></u></div><div class="ln" style="width:60%;background:${p[5]}"></div><div class="ln" style="width:85%"></div><div class="bl"><u style="background:${p[5]}55"></u><u style="background:${p[5]}33"></u><u style="background:${p[5]}22"></u></div></div>`}<span class="go">Visit site</span></div><div class="pb"><h3>${p[0]}</h3><p>${p[1]}</p><div class="stack">${p[3].map(s=>`<span>${s}</span>`).join("")}</div></div></a>`).join("")}</div>`,
-contact:`<div class="contact-layout"><div><p class="eyebrow">Web Developer OJT application</p><h2>Ready to learn and contribute.</h2><p class="contact-intro">I’m applying for the Web Developer OJT position at ProvideTech Brandwave. The ready-to-send email is addressed to providetech14@gmail.com and includes the 450-hour requirement.</p></div><div class="contact-methods"><a class="contact-method apply-email" href="${applicationHref}"><span>Open ready-to-send email</span><strong>providetech14@gmail.com</strong><span aria-hidden="true">↗</span></a><a class="contact-method" href="mailto:${D.info.find(([label])=>label==="Email")[1]}"><span>Personal email</span><strong>${D.info.find(([label])=>label==="Email")[1]}</strong><span aria-hidden="true">↗</span></a><a class="contact-method" href="tel:${D.phone}"><span>Phone</span><strong>${D.phone}</strong><span aria-hidden="true">↗</span></a><button class="contact-method copy-contact" type="button" data-copy="${D.phone}"><span>Copy phone number</span><strong>Copy to clipboard</strong><span aria-hidden="true">＋</span></button></div></div>`,
+contact:`<div class="contact-layout"><div><p class="eyebrow">500-HOUR OJT / INTERNSHIP</p><h2>Ready to learn and contribute.</h2><p class="contact-intro">I’m looking for a Web Developer OJT or internship where I can put my skills into practice, learn from an experienced team, and contribute to meaningful projects.</p></div></div>`,
 };
-$("#views").innerHTML=V.map(v=>`<section class="view" id="v-${v[0]}">${R[v[0]]}</section>`).join("");
+const sectionIntro={about:["A little context","About me"],education:["The long view","Education"],skills:["Current toolkit","Technical foundation"],certifications:["Proof of practice","Certifications"],projects:["Selected work","One project, built with care"],contact:["Let’s connect","Ready to learn and contribute."]};
+$("#views").innerHTML=V.map((v,i)=>`<section class="view ${i===0?"view-home":""}" id="${v[0]}" aria-labelledby="heading-${v[0]}">${i?`<div class="section-heading"><p class="eyebrow">${sectionIntro[v[0]][0]}</p><h2 id="heading-${v[0]}">${sectionIntro[v[0]][1]}</h2><span class="section-number">0${i+1} <i>/ 07</i></span></div>`:""}${R[v[0]]}</section>`).join("");
 $("#nav").innerHTML=V.map(v=>`<a href="#${v[0]}" data-v="${v[0]}">${ic(v[2])}<span class="lbl">${v[1]}</span></a>`).join("");
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2200)};
 /* router */
 function go(){
   let h=location.hash.slice(1);if(!V.some(v=>v[0]===h))h="overview";
   const v=V.find(x=>x[0]===h);
-  $$(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+h));
+  $$(".view").forEach(e=>e.classList.toggle("on",e.id===h));
   $$("#nav a").forEach(a=>{const on=a.dataset.v===h;a.classList.toggle("on",on);on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
-  $("#ttl").textContent=v[1];$("#sub").textContent=v[3];document.title=v[1]+" – "+D.name+" | Web Developer OJT";scrollTo(0,0);
-  $("#prog").style.width=((V.indexOf(v)+1)/V.length*100)+"%";
-  if(h==="overview")$$("[data-n]").forEach(el=>{el.textContent=el.dataset.n});
+  document.title=v[1]+" – "+D.name+" | Web Developer OJT";
+  if(location.hash && document.getElementById(h))document.getElementById(h).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+  $$("[data-n]").forEach(el=>{el.textContent=el.dataset.n});
 }
 addEventListener("hashchange",go);go();
 /* filters */
 $("#sc").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;$$("#sc .chip").forEach(c=>{const selected=c===b;c.classList.toggle("on",selected);c.setAttribute("aria-pressed",String(selected))});$$(".lg").forEach(s=>{s.classList.toggle("h",b.dataset.c!=="All"&&s.dataset.c!==b.dataset.c);s.style.animation="none";s.offsetWidth;s.style.animation="in .4s var(--ease)"})};
 $("#pc").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;$$("#pc .chip").forEach(c=>{const selected=c===b;c.classList.toggle("on",selected);c.setAttribute("aria-pressed",String(selected))});$$(".proj").forEach(p=>{p.classList.toggle("h",b.dataset.t!=="All"&&p.dataset.t!==b.dataset.t);p.style.animation="none";p.offsetWidth;p.style.animation="in .4s var(--ease)"})};
-$("#sbimg").src=EI[0];$("#sbn").textContent=D.name;$("#sbr").textContent=D.role;$("#year").textContent=new Date().getFullYear();
+$("#year").textContent=new Date().getFullYear();
 /* certificate lightbox */
 let modalReturn=null;
 const closeCertificate=()=>{const lb=$("#lb");lb.classList.remove("on");lb.setAttribute("aria-hidden","true");if(modalReturn)modalReturn.focus()};
-$("#v-certifications").onclick=e=>{const b=e.target.closest(".cim");if(!b)return;modalReturn=b;$("#lbi").src=cp(+b.dataset.i);$("#lbi").alt=CN[+b.dataset.i]||"Certificate";$("#lb").classList.add("on");$("#lb").setAttribute("aria-hidden","false");$(".lb-close").focus()};
+$("#certifications").onclick=e=>{const b=e.target.closest(".cim");if(!b)return;modalReturn=b;$("#lbi").src=cp(+b.dataset.i);$("#lbi").alt=CN[+b.dataset.i]||"Certificate";$("#lb").classList.add("on");$("#lb").setAttribute("aria-hidden","false");$(".lb-close").focus()};
 $("#lb").onclick=e=>{if(e.target===$("#lb")||e.target.closest(".lb-close"))closeCertificate()};
 addEventListener("keydown",e=>{if(!$("#lb").classList.contains("on"))return;if(e.key==="Escape"){closeCertificate();return}if(e.key==="Tab"){e.preventDefault();$(".lb-close").focus()}});
 /* copy */
 $$('[data-copy]').forEach(b=>b.onclick=async()=>{try{if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');await navigator.clipboard.writeText(b.dataset.copy);toast('Phone number copied')}catch{toast('Phone: '+b.dataset.copy)}});
 /* sidebar, theme, cv */
-const app=$("#app");if(store("sb")==="1")app.classList.add("mini");
-$("#col").onclick=()=>{app.classList.toggle("mini");const collapsed=app.classList.contains("mini");store("sb",collapsed?"1":"0");$("#col").setAttribute("aria-expanded",String(!collapsed));$("#col").setAttribute("aria-label",collapsed?"Expand sidebar":"Collapse sidebar")};
+const app=$("#app");
 const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme:dark)").matches};
 const paint=()=>{$("#th").innerHTML=ic(dark()?"sun":"moon");$("#th").setAttribute("aria-label",dark()?"Switch to light theme":"Switch to dark theme");$("#th").setAttribute("aria-pressed",String(dark()))};
 const saved=store("theme");if(saved)document.documentElement.dataset.theme=saved;paint();
 $("#th").onclick=()=>{const n=dark()?"light":"dark";document.documentElement.dataset.theme=n;store("theme",n);paint()};
-/* CV download (real PDF) */
-const LP={};
-Promise.all(Object.keys(L).map(k=>new Promise(r=>{const im=new Image();im.onload=()=>{try{const c=document.createElement("canvas");c.width=c.height=160;c.getContext("2d").drawImage(im,0,0,160,160);LP[k]=c.toDataURL("image/png")}catch(e){}r()};im.onerror=r;im.src="data:image/svg+xml,"+encodeURIComponent(L[k][1].replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" '))})));
-function buildCV(){
-  const d=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),M=16,W=178,G=[107,114,128],K=[17,24,39],B=[37,99,235];let y=M;
-  d.setLineHeightFactor(1.35);
-  const A=t=>String(t).replace(/[–—]/g,"-").replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/·/g,"-");
-  const need=h=>{if(y+h>284){d.addPage();y=M}};
-  const txt=(t,sz,st,col,x=M,w=W)=>{d.setFont("helvetica",st||"normal");d.setFontSize(sz);d.setTextColor(...(col||K));const L=d.splitTextToSize(A(t),w),h=sz*.476;need(L.length*h);d.text(L,x,y+h*.8);y+=L.length*h};
-  const head=t=>{y+=5;need(16);txt(t,12,"bold",B);d.setDrawColor(229,231,235);d.line(M,y+.5,M+W,y+.5);y+=3.5};
-  const info=Object.fromEntries(D.info);
-  try{d.addImage(EI[0],"JPEG",M+W-34,M,34,34)}catch(e){}
-  d.setFont("helvetica","bold");d.setFontSize(22);d.setTextColor(...K);d.text(A(D.name),M,M+9);
-  d.setFont("helvetica","normal");d.setFontSize(12);d.setTextColor(...G);d.text(A(D.role),M,M+16);
-  d.setFontSize(10);[D.phone,info.Location].filter(Boolean).forEach((t,i)=>d.text(A(t),M,M+23+i*5));
-  y=M+40;
-  head("Career objective");txt(D.objective,10,"normal",K,M,W-0);
-  head("Personal information");
-  D.info.forEach((r,i)=>{const x=M+(i%2)*(W/2);if(i%2==0)need(12);d.setFont("helvetica","normal");d.setFontSize(8.5);d.setTextColor(...G);d.text(A(r[0]),x,y+3);d.setFontSize(10.5);d.setTextColor(...K);d.text(A(r[1]),x,y+8,{maxWidth:W/2-4});if(i%2==1||i==D.info.length-1)y+=12});
-  head("Education");
-  D.edu.slice().reverse().forEach(e=>{const schoolLines=d.splitTextToSize(A(e[1]),W-42);need(schoolLines.length*6+14);d.setFont("helvetica","bold");d.setFontSize(11);d.setTextColor(...K);d.text(schoolLines,M,y+4);d.setFont("helvetica","normal");d.setFontSize(10);d.setTextColor(...G);d.text(A(e[2]),M+W,y+4,{align:"right"});y+=Math.max(schoolLines.length*5.5,5.5);txt([e[4],e[0],e[3]?.replace(/\.$/,"")].filter(Boolean).join(" - "),10,"normal",G);y+=2.5});
-  head("Skills");
-  Object.keys(D.skills).forEach(c=>{
-    txt(c,10,"bold",G);y+=1;const ks=D.skills[c],cw=W/7;
-    ks.forEach((k,i)=>{if(i%7==0)need(20);const x=M+(i%7)*cw;
-      if(LP[k]){try{d.addImage(LP[k],"PNG",x+(cw-11)/2,y+1,11,11)}catch(e){}}
-      d.setFont("helvetica","normal");d.setFontSize(7.5);d.setTextColor(...K);d.text(A(L[k][0]),x+cw/2,y+15.5,{align:"center"});
-      if(i%7==6||i==ks.length-1)y+=19});
-    y+=2});
-  head("Certifications");CN.forEach((n,i)=>{txt("- "+n+" - "+CD[i],10);y+=1});
-  head("Projects");
-  D.projects.forEach(p=>{txt(p[0],11,"bold");txt(p[1],10,"normal",G);txt("Stack: "+p[3].join(", "),9,"normal",G);need(7);d.setFont("helvetica","normal");d.setFontSize(10);d.setTextColor(...B);d.textWithLink(A(p[4]),M,y+4,{url:p[4]});y+=8});
-  head("References");
-  D.refs.forEach(r=>{txt(r[0],10.5,"bold");txt([r[1],r[2]].filter(Boolean).join(" - "),9.5,"normal",G);y+=2});
-  d.addPage();y=M;head("Certificates");y+=2;
-  const iw=(W-6)/2;let rh=0;
-  CI.forEach((u,i)=>{const pr=d.getImageProperties(u),h=iw*pr.height/pr.width,x=M+(i%2)*(iw+6);
-    if(i%2==0){y+=rh;rh=0;need(h+14)}
-    d.addImage(u,"JPEG",x,y,iw,h);d.setFont("helvetica","normal");d.setFontSize(8);d.setTextColor(...G);d.text(A(CN[i]+" - "+CD[i]),x,y+h+4,{maxWidth:iw});rh=Math.max(rh,h+10)});
-  const n=d.getNumberOfPages();
-  for(let i=1;i<=n;i++){d.setPage(i);d.setFontSize(8);d.setTextColor(...G);d.text(A(D.name)+" - Page "+i+" of "+n,105,291,{align:"center"})}
-  return d.output("arraybuffer");
+/* Section-aware navigation and restrained entrance motion. */
+const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if("IntersectionObserver" in window){
+  const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target)}}),{threshold:.12});
+  $$(".view:not(.view-home)").forEach(el=>revealObserver.observe(el));
+  const navObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(!entry.isIntersecting)return;const id=entry.target.id;$$("#nav a").forEach(a=>{const active=a.dataset.v===id;a.classList.toggle("on",active);active?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")})}),{rootMargin:"-28% 0px -62% 0px"});
+  $$(".view").forEach(el=>navObserver.observe(el));
 }
-$("#cv").onclick=()=>{
-  if(!window.jspdf){toast("PDF library unavailable. Opening print dialog.");setTimeout(print,400);return}
-  try{const data=buildCV(),url=URL.createObjectURL(new Blob([data],{type:"application/pdf"})),a=document.createElement("a");a.href=url;a.download="Jhon-Paulo-Guevarra-CV.pdf";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("CV downloaded")}
-  catch(e){console.error(e);toast("Couldn't build the PDF. Opening print instead");setTimeout(print,400)}
-};
+const updateProgress=()=>{const max=document.documentElement.scrollHeight-innerHeight;$("#prog").style.width=(max>0?Math.min(100,scrollY/max*100):0)+"%"};
+addEventListener("scroll",updateProgress,{passive:true});addEventListener("resize",updateProgress);updateProgress();
+if(!reduceMotion&&matchMedia("(hover:hover) and (pointer:fine)").matches){
+  $$(".proj,.hero").forEach(card=>{card.addEventListener("pointermove",e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.setProperty("--mx",`${(x+0.5)*100}%`);card.style.setProperty("--my",`${(y+0.5)*100}%`);if(card.classList.contains("proj"))card.style.transform=`perspective(1100px) rotateX(${y*-2.4}deg) rotateY(${x*2.4}deg) translateY(-3px)`});card.addEventListener("pointerleave",()=>{card.style.transform=""})});
+}
