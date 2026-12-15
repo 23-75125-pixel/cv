@@ -2,6 +2,14 @@
   'use strict';
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const buttonClickSound = new Audio('tapbuttonclick.mp3');
+  buttonClickSound.preload = 'auto';
+  document.addEventListener('click', event => {
+    if (!event.target.closest('button')) return;
+    buttonClickSound.currentTime = 0;
+    buttonClickSound.play().catch(() => {});
+  }, true);
+
   const stages = [...document.querySelectorAll('.stage')];
   const statement = document.querySelector('.statement');
   const clamp = value => Math.max(0, Math.min(1, value));
