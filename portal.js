@@ -4,6 +4,7 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const openingSound = new Audio('opening.mp3');
   openingSound.preload = 'auto';
+  openingSound.volume = 0.5;
   let portalInteractionStarted = false;
   let portalOpenSoundPlayed = false;
   ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(type => {
